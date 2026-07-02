@@ -1,26 +1,42 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+@theme {
+  /* Monochromatic, gallery-like palette */
+  --color-alabaster: #faf9f6; /* off-white background */
+  --color-plaster: #f2f0eb; /* slightly deeper off-white for panels */
+  --color-concrete: #e4e1da; /* soft concrete gray — hairline borders */
+  --color-concrete-dark: #c9c5bc; /* deeper concrete for hover borders */
+  --color-stone: #8a867e; /* muted stone — secondary text */
+  --color-charcoal: #1d1c1a; /* stark charcoal — primary text */
+  --color-ink: #0d0d0c; /* near-black — emphasis */
+
+  --tracking-editorial: 0.28em;
 }
 
+/* Font variables come from next/font at runtime, so they must be inlined */
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-serif: var(--font-cormorant), "Cormorant Garamond", Georgia, serif;
+  --font-sans: var(--font-inter), "Inter", system-ui, sans-serif;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: smooth;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--color-alabaster);
+  color: var(--color-charcoal);
+  font-family: var(--font-inter), "Inter", system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+::selection {
+  background: var(--color-charcoal);
+  color: var(--color-alabaster);
+}
+
+/* Hairline rules used throughout the editorial layout */
+.rule {
+  border-top: 1px solid var(--color-concrete);
 }
